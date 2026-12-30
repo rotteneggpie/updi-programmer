@@ -11,9 +11,9 @@ connection.
 This project is highly inspired by Spence Konde's
 [SerialUPDI guide](https://github.com/SpenceKonde/AVR-Guidance/blob/master/UPDI/jtag2updi.md),
 which shows how to turn a plain USB serial adapter and a resistor into a UPDI
-programmer. Here an RP2040 board (such as a Pico) takes the place of the
-adapter. Its second serial port makes debugging easy: you can program the chip
-and watch its serial output without swapping cables or adapters.
+programmer. Here an RP2040 board takes the place of the adapter. Its second
+serial port makes debugging easy: you can program the chip and watch its serial
+output without swapping cables or adapters.
 
 Why an RP2040? Its built-in USB can present several serial ports over one cable,
 and it has two hardware UARTs to connect them to. The second port comes for
@@ -28,7 +28,8 @@ upload tool; without them, `arduino-cli` could not program these chips. See
 
 Any RP2040 board works. The [Adafruit KB2040](https://www.adafruit.com/product/5302)
 is used here because it is compact and has clear pin labels. For the smaller
-RP2040-Zero boards, see [docs/rp2040-zero.md](docs/rp2040-zero.md).
+RP2040-Zero boards, see [docs/rp2040-zero.md](docs/rp2040-zero.md). These boards
+have a USB-C port, which is nice.
 
 <img src="docs/images/kb2040.jpg" width="700"
   alt="KB2040 on a perfboard, wired as a UPDI programmer with a 5-wire cable">
