@@ -85,7 +85,9 @@ Before building, ensure you have the following installed on your system:
   MacOS, Linux, and Windows.*
 - **CMake** (`cmake`)
 - **Make** (`make`)
-- **Python 3** (required by the Pico SDK to generate the UF2 file)
+- **Python 3** (used by the Pico SDK during the build)
+- **A C++ compiler for your own computer** (such as `g++` or `clang++`). The
+  Pico SDK uses it to build `picotool`, which generates the UF2 file.
 - **[Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk)** (For a
   full install guide, see the [Getting Started PDF](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)).
   *Note: While the official documentation heavily promotes their VS Code
@@ -124,11 +126,25 @@ export PICO_TOOLCHAIN_PATH=$HOME/xpack-arm-none-eabi-gcc-14.2.1-1.1/bin
 
 ### Build
 
-From the repo root:
+Clone this repo, then build from its root:
 
 ```bash
+git clone https://github.com/rotteneggpie/updi-programmer.git
+cd updi-programmer
 mkdir -p build && cd build
 cmake ..
+make -j4
+```
+
+The first build takes longer, because the Pico SDK downloads and builds
+`picotool`.
+
+If CMake stops with `Incompatible picotool installation found`, your system has
+an older `picotool` than the SDK needs (Debian 13 does, for example). Tell the
+SDK to build its own copy:
+
+```bash
+cmake -DPICOTOOL_FORCE_FETCH_FROM_GIT=1 ..
 make -j4
 ```
 
@@ -240,10 +256,10 @@ command for your chip, add `-v` to `arduino-cli upload`.
 
 ## Datasheets
 
-- [AVR DB](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR128DB28-32-48-64-DataSheet-DS40002247A.pdf)
-- [AVR DA](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR128DA28-32-48-64-DataSheet-DS40002183B.pdf)
-- [ATtiny3224/3226/3227](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3224-3226-3227-Data-Sheet-DS40002345A.pdf)
 - [ATtiny212/214/412/414/416](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf)
+- [ATtiny3224/3226/3227](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3224-3226-3227-Data-Sheet-DS40002345A.pdf)
+- [AVR DA](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR128DA28-32-48-64-DataSheet-DS40002183B.pdf)
+- [AVR DB](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR128DB28-32-48-64-DataSheet-DS40002247A.pdf)
 
 ## Credits
 
