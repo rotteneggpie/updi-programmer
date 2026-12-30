@@ -31,6 +31,7 @@ is used here because it is compact and has clear pin labels. For the smaller
 RP2040-Zero boards, see [docs/rp2040-zero.md](docs/rp2040-zero.md). These boards
 have a USB-C port, which is nice.
 
+<!-- markdownlint-disable-next-line MD033 -->
 <img src="docs/images/kb2040.jpg" width="700"
   alt="KB2040 on a perfboard, wired as a UPDI programmer with a 5-wire cable">
 

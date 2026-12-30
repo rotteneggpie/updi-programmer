@@ -4,6 +4,7 @@ RP2040-Zero boards are small, low-cost alternatives to the KB2040. They are sold
 under many names, typically for around $1-3 each on AliExpress, and all work
 similarly.
 
+<!-- markdownlint-disable-next-line MD033 -->
 <img src="images/rp2040-zero.jpg" width="700"
   alt="RP2040-Zero on a perfboard, wired as a UPDI programmer with a 5-wire cable">
 
