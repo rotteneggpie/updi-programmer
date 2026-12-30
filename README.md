@@ -226,8 +226,13 @@ ATtiny3224, with megaTinyCore:
 ```bash
 arduino-cli compile -b megaTinyCore:megaavr:atxy4:chip=3224 your_sketch
 arduino-cli upload -b megaTinyCore:megaavr:atxy4:chip=3224 \
-  -p /dev/cu.usbmodem123456783 -P serialupdi your_sketch
+  -p /dev/cu.usbmodem123456783 -P serialupdi230k_wd1 your_sketch
 ```
+
+For ATtiny chips, use `serialupdi230k_wd1`, not plain `serialupdi`. It waits 1 ms
+after each page, so the chip can finish writing before the next one arrives.
+Without the wait, uploads failed on all four chips we tried (ATtiny412, 417, 1624
+and 3226). If you still have trouble, try the slower `serialupdi57k`.
 
 AVR128DA28, with DxCore:
 
@@ -240,7 +245,7 @@ arduino-cli upload -b DxCore:megaavr:avrda:chip=avr128da28 \
 For faster uploads with DxCore, use `-P serialupdi345k` (345,600 baud) instead of
 `-P serialupdi`. In our tests, 460,800 baud and above failed.
 
-`serialupdi` programs at 230400 baud.
+Both `serialupdi` and `serialupdi230k_wd1` program at 230,400 baud.
 
 ### Program without Arduino CLI
 
@@ -265,6 +270,9 @@ python3 prog.py \
 
 The fuse values depend on the chip and the core version. To see the exact
 command for your chip, add `-v` to `arduino-cli upload`.
+
+For ATtiny chips, use the `prog.py` that comes with megaTinyCore and add `-wd 1`
+for the 1 ms wait described above.
 
 ## Docs
 
