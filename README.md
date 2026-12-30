@@ -40,11 +40,11 @@ pins 4 and 5.*
 
 | Feature | Specification |
 | :--- | :--- |
-| **Microcontroller** | Raspberry Pi RP2040 (KB2040) |
+| **Microcontroller** | Raspberry Pi RP2040 (e.g. KB2040, RP2040-Zero, etc) |
 | **Programming Speed** | 230,400 baud by default, 345,600 recommended maximum (tested up to 400,000 on an AVR128DA28) |
 | **Serial Bridge Speed** | Tested up to 1,000,000 baud (loopback) |
 | **Parity** | Dynamic (Supported 8N1, 8E1, 8E2, etc.) |
-| **UPDI Support** | Native CDC Break interception on TX pins |
+| **USB Break Signal** | Passed on to the TX pins (SerialUPDI does not need it) |
 | **Ports** | Dual Virtual COM (Port 0: D0/D1, Port 1: D4/D5) |
 | **Status LED** | Onboard NeoPixel (Port 0 = Purple 🟣, Port 1 = Orange 🟠) |
 

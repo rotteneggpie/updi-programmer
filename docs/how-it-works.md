@@ -72,9 +72,15 @@ monitor normally uses 8N1.
 ### Passes on the break signal
 
 A UPDI break holds the line low for longer than a normal byte, to reset the
-AVR's UPDI interface. When the computer sends a USB break, the firmware takes
-the TX pin away from the UART, pulls it low, and gives it back when the break
-ends (`tud_cdc_send_break_cb`).
+AVR's UPDI interface. There are two ways to send one:
+
+- **A slow zero byte:** SerialUPDI switches the port to 300 baud and sends `0x00`,
+  which holds the line low for about 30 ms. To the firmware this is an ordinary
+  byte, so it needs no special handling.
+- **A USB break:** a program can also ask the port for a break directly. The
+  firmware then takes the TX pin away from the UART, pulls it low, and gives it
+  back when the break ends (`tud_cdc_send_break_cb`). SerialUPDI does not use
+  this, but other programs may.
 
 ### Buffers incoming data
 
@@ -106,8 +112,8 @@ Both USB ports appeared, but SerialUPDI programming failed consistently:
 
 - **Timing:** the Arduino layer added unpredictable delays between USB and the
   UART.
-- **Missing features:** the standard Serial library had no support for the USB
-  break signal or for the 8E2 format that UPDI needs.
+- **Missing features:** the standard Serial library had no support for the 8E2
+  format that UPDI needs, or for the USB break signal.
 
 The firmware was then rewritten in C with the Pico SDK, which gives direct
 access to the UARTs and to the USB callbacks described above.
