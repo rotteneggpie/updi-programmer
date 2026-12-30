@@ -39,7 +39,8 @@ pins 4 and 5.*
 | Feature | Specification |
 | :--- | :--- |
 | **Microcontroller** | Raspberry Pi RP2040 (KB2040) |
-| **Baud Rate** | Up to 1,000,000+ (Tested stable at 230,400) |
+| **Programming Speed** | 230,400 baud by default, 345,600 recommended maximum (tested up to 400,000 on an AVR128DA28) |
+| **Serial Bridge Speed** | Tested up to 1,000,000 baud (loopback) |
 | **Parity** | Dynamic (Supported 8N1, 8E1, 8E2, etc.) |
 | **UPDI Support** | Native CDC Break interception on TX pins |
 | **Ports** | Dual Virtual COM (Port 0: D0/D1, Port 1: D4/D5) |
@@ -221,6 +222,9 @@ arduino-cli compile -b DxCore:megaavr:avrda:chip=avr128da28 your_sketch
 arduino-cli upload -b DxCore:megaavr:avrda:chip=avr128da28 \
   -p /dev/cu.usbmodem123456783 -P serialupdi your_sketch
 ```
+
+For faster uploads with DxCore, use `-P serialupdi345k` (345,600 baud) instead of
+`-P serialupdi`. In our tests, 460,800 baud and above failed.
 
 `serialupdi` programs at 230400 baud.
 
