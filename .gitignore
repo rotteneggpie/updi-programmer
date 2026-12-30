@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Build Directories
+build/
+bin/
+obj/
+
+# Compiled Binaries & Listings
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.uf2
+*.eep
+*.lst.*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
