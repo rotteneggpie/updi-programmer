@@ -78,6 +78,19 @@ To use another resistor value, see
 
 ## Build and flash
 
+### Ready-made firmware
+
+You can skip the build and download the firmware from the
+[latest release](https://github.com/rotteneggpie/updi-programmer/releases/latest),
+then follow [Flash the board](#flash-the-board):
+
+- **KB2040:** `updi-programmer-kb2040.uf2`
+- **RP2040-Zero:** `updi-programmer-rp2040-zero.uf2`
+
+The KB2040 file should also work on a Raspberry Pi Pico, but without the status
+LED. Leave GP17 unconnected there, because the firmware drives that pin. It does
+not run on the Pico 2, which has a different chip.
+
 ### Prerequisites
 
 Before building, ensure you have the following installed on your system:
@@ -161,10 +174,9 @@ make -j4
 
 This generates `updi-programmer.uf2`.
 
-### Flash the KB2040
+### Flash the board
 
-1. Connect the KB2040 to your computer while holding the **BOOT** button (or
-    pulse it if already connected).
+1. Connect the board to your computer while holding the **BOOT** button.
 2. The board should appear as a drive named **RPI-RP2**.
 3. Copy the `uf2` file to the drive:
 

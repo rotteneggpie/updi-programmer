@@ -13,6 +13,9 @@ across pads 4 and 5.*
 
 ## Build Option
 
+To skip the build, download `updi-programmer-rp2040-zero.uf2` from the
+[latest release](https://github.com/rotteneggpie/updi-programmer/releases/latest).
+
 On the RP2040-Zero, the NeoPixel is on pin 16 (instead of 17 on the KB2040). To
 build for it, run this from the repo root:
 
